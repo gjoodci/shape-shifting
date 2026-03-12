@@ -6,6 +6,7 @@
 
 #include <cmath>
 #include <cstdlib>
+#include <iostream>
 
 float rocketX = 0.0f;
 float rocketY = 0.0f;
@@ -123,7 +124,23 @@ void init() {
     glMatrixMode(GL_MODELVIEW);
 }
 
+void printUsage() {
+    std::cout << "Rocket Control\n"
+              << "Controls: W/A/S/D to move, ESC to quit\n"
+              << "If no window appears on Linux, make sure DISPLAY is set and an X/Wayland session is running.\n";
+}
+
 int main(int argc, char **argv) {
+#if !defined(__APPLE__)
+    if (std::getenv("DISPLAY") == nullptr) {
+        std::cerr << "Error: DISPLAY is not set, so GLUT cannot open a window.\n"
+                  << "Run this program from a desktop session, or use X11 forwarding (ssh -X).\n";
+        return 1;
+    }
+#endif
+
+    printUsage();
+
     glutInit(&argc, argv);
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB);
     glutInitWindowSize(900, 700);
